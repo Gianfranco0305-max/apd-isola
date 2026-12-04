@@ -31,6 +31,7 @@ fetch("./content/site.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("D
   const m=future[0],date=new Date(m.date+"T12:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"long"});
   flashText.textContent="Prossima gara · "+m.team+" · "+date+(m.time?" ore "+m.time:"");flashLink.href="./pallavolo/";
  }
+ if(now<new Date("2026-12-20T00:00:00+01:00")){flashText.textContent="Cena di Natale APD Isola · Sabato 19 dicembre · Hotel Teresa";flashLink.href="./eventi/#cena-natale";}
  const root=document.getElementById("homeCalendars");root.replaceChildren();
  for(const team of ["Seconda Divisione","Under 17","Under 15"]){
   const m=future.find(x=>x.team===team),card=document.createElement("article");card.className="home-calendar-card";
